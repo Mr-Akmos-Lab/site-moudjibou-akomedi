@@ -95,7 +95,7 @@
   function fdate(d) { if (!d) return ''; var m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return d; try { return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(L() === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } }
 
   /* ---------- citations ---------- */
-  var OBS_URL = 'https://site-moudjibou-akomedi.pages.dev/observatoire.html';
+  var OBS_URL = 'https://moudjibou.akomedi.com/observatoire.html';
   function author(n) { if (n.k === 'cm') return 'République du Bénin, Conseil des ministres'; if (n.k === 'texte') return n['in'] === 'Assemblée nationale' ? 'République du Bénin, Assemblée nationale' : 'République du Bénin'; return n['in'] || n.ac || 'République du Bénin'; }
   function genre(n) { if (n.k === 'cm') return 'Compte rendu du Conseil des ministres'; if (n.k === 'texte') return (n.tt || 'texte').replace(/^./, function (c) { return c.toUpperCase(); }); if (n.k === 'hors') return (n.tt || 'document').replace(/^./, function (c) { return c.toUpperCase(); }); return n.k === 'choc' ? 'Contexte externe' : 'Fiche de suivi'; }
   function apa(n) {
