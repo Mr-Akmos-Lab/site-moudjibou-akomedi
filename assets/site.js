@@ -35,3 +35,54 @@
       if(n<m.length){n++;term.textContent=m.slice(0,n)}else if(++p>45){p=0;n=0;i=(i+1)%3}},50);}
   var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
 })();
+
+/* ---------- E-mail, citations, onglets ---------- */
+(function(){
+  var ADR='moudjiboua@gmail.com',html=document.documentElement;
+  function t(a,b){return '<span lang="fr">'+a+'</span><span lang="en">'+b+'</span>'}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function copy(txt,btn){
+    function ok(){if(!btn.dataset.h)btn.dataset.h=btn.innerHTML;btn.innerHTML=t('Copié','Copied');clearTimeout(btn._t);btn._t=setTimeout(function(){btn.innerHTML=btn.dataset.h},1800)}
+    function old(){var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';(btn.closest('dialog')||document.body).appendChild(a);a.select();var r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();if(r)ok()}
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,old);else old();}
+  function open(inner,label){var d=document.createElement('dialog');d.className='dlg';d.setAttribute('aria-label',label);
+    d.innerHTML='<button type="button" class="x" aria-label="'+(html.lang==='en'?'Close':'Fermer')+'">×</button>'+inner;
+    document.body.appendChild(d);
+    d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.x'))d.close()});
+    d.addEventListener('close',function(){d.remove()});
+    if(d.showModal)d.showModal();else d.setAttribute('open','');return d;}
+  // E-mail : beaucoup d'ordinateurs n'ont pas de messagerie par défaut, le lien mailto seul ne fait alors rien.
+  function mail(a){var u=new URL(a.href),s=u.searchParams.get('subject')||'';
+    if(html.lang==='en'&&a.dataset.subEn)s=a.dataset.subEn;
+    var S=encodeURIComponent(s),arrow='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+    var g='<a class="btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to='+ADR+'&su='+S+'">'+t('Écrire avec Gmail','Write with Gmail')+arrow+'</a>',
+        o='<a class="btn" target="_blank" rel="noopener" href="https://outlook.live.com/mail/0/deeplink/compose?to='+ADR+'&subject='+S+'">'+t('Écrire avec Outlook','Write with Outlook')+arrow+'</a>',
+        m='<a class="btn" data-direct href="mailto:'+ADR+(s?'?subject='+S:'')+'">'+t('Ouvrir mon application de messagerie','Open my email app')+arrow+'</a>';
+    var tactile=matchMedia('(pointer:coarse)').matches;
+    var d=open('<h2>'+t('Écrire à Moudjibou Akomedi','Write to Moudjibou Akomedi')+'</h2><p class="sub">'+(s?t('Objet : ','Subject: ')+esc(s):t('Choisissez la messagerie que vous utilisez.','Choose the email service you use.'))+'</p><div class="adr"><b>'+ADR+'</b><button type="button" class="btn" data-copy-mail>'+t("Copier l’adresse",'Copy the address')+'</button></div><div class="ways">'+(tactile?m+g+o:g+o+m)+'</div>','E-mail');
+    return d;}
+  var refs=null;
+  function getRefs(){if(!refs){var e=document.getElementById('refs');refs=e?JSON.parse(e.textContent):{}}return refs}
+  function ris(k){var b=new Blob([getRefs()[k].ris+'\r\n'],{type:'application/x-research-info-systems'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='akomedi_'+k+'.ris';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('a,button');if(!el)return;
+    if(el.matches('a[href^="mailto:"]:not([data-direct])')){if(e.ctrlKey||e.metaKey)return;e.preventDefault();mail(el)}
+    else if(el.hasAttribute('data-copy-mail'))copy(ADR,el);
+    else if(el.hasAttribute('data-copy'))copy(el.parentNode.querySelector('p,pre').textContent,el);
+    else if(el.dataset.copyRef){copy(getRefs()[el.dataset.copyRef].bib,el)}
+    else if(el.dataset.ris)ris(el.dataset.ris);
+    else if(el.dataset.cite){var k=el.dataset.cite,r=getRefs()[k];
+      open('<h2>'+t('Citer ce travail','Cite this work')+'</h2><p class="sub">APA</p><div class="ob-citebox"><p>'+esc(r.apa)+'</p><button type="button" class="btn" data-copy>'+t('Copier','Copy')+'</button></div><div class="lks"><button type="button" class="lk" data-copy-ref="'+k+'">'+t('Copier le BibTeX','Copy BibTeX')+'</button><button type="button" class="lk" data-ris="'+k+'">'+t('Fichier RIS pour Zotero ou Mendeley','RIS file for Zotero or Mendeley')+'</button></div>','Citation')}
+  });
+  // Onglets des pages de publication (chaque partie a son adresse, par exemple #resultats)
+  var bar=document.querySelector('.tabs');
+  if(bar){html.classList.add('js');
+    var tb=[].slice.call(bar.querySelectorAll('[role=tab]'));
+    function show(id,scroll){var k=tb.findIndex(function(b){return b.getAttribute('aria-controls')===id});if(k<0)k=0;
+      tb.forEach(function(b,i){var on=i===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).classList.toggle('on',on)});
+      if(scroll){var y=bar.parentNode.getBoundingClientRect().top+scrollY-72;if(scrollY>y)scrollTo(0,y);bar.scrollLeft=Math.max(0,tb[k].offsetLeft-bar.offsetLeft-20)}}
+    tb.forEach(function(b,i){b.addEventListener('click',function(){var id=b.getAttribute('aria-controls');history.replaceState(null,'','#'+id);show(id,true)});
+      b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();var n=tb[(i+d+tb.length)%tb.length];n.focus();n.click()}})});
+    addEventListener('hashchange',function(){show(location.hash.slice(1),true)});
+    show(location.hash.slice(1),false);}
+})();
