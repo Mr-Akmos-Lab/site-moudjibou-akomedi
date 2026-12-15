@@ -1,0 +1,1 @@
+Sources du site (générateur build.py, scripts de l'observatoire). Voir l'archive Site_Moudjibou_AKOMEDI_sources.zip.
