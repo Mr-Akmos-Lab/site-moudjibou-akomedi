@@ -15,7 +15,7 @@
       reading: 'Comment lire', descr: "L'observatoire présente les décisions et les chiffres côte à côte. Il ne mesure pas l'effet d'une décision.", none: 'Aucun résultat', noStats: 'Pas de série statistique reliée à cette filière.',
       close: 'Fermer', more: 'autres', today: 'à ce jour', dashed: 'Pointillés : lien déduit du titre (la colonne Filière est vide ou générale).',
       path: 'Voir le parcours de la filière', cite: 'Citer', copy: 'Copier', copied: 'Copié', permalink: 'Copier le lien permanent', iso: 'Isolé', exitIso: 'Tout afficher', inNet: 'Voir dans le réseau',
-      auto: 'classement automatique, en cours de vérification', year: 'Année' },
+      auto: 'classement automatique', year: 'Année' },
     en: { cm: 'Council of Ministers', texte: 'Laws and decrees', hors: 'Outside Council', choc: 'External shocks', suivi: 'Tracked decisions', filiere: 'Value chain', categorie: 'Category',
       play: 'Play 2016 → 2026', pause: 'Pause', cat: 'Colour: category', grp: 'Colour: group', typ: 'Colour: measure type', search: 'Search a decision, a value chain, a decree…',
       linked: 'linked items', decisions: 'decisions and texts', perYear: 'Linked decisions and texts, by year', observed: 'Observed change', src: 'Source', open: 'Read the official source',
@@ -26,7 +26,7 @@
       reading: 'How to read', descr: 'The observatory sets decisions and figures side by side. It does not measure the effect of a decision.', none: 'No result', noStats: 'No statistical series linked to this value chain.',
       close: 'Close', more: 'more', today: 'to date', dashed: 'Dashed: link inferred from the title (the value-chain column is empty or general).',
       path: 'See the value chain pathway', cite: 'Cite', copy: 'Copy', copied: 'Copied', permalink: 'Copy the permanent link', iso: 'Isolated', exitIso: 'Show all', inNet: 'See in the network',
-      auto: 'automatic classification, being checked', year: 'Year' }
+      auto: 'automatic classification', year: 'Year' }
   };
   var t = function (k) { return T[L()][k] || k; };
   var CATC = { 'nominations': '#8A8F98', 'programmes et financements': '#3E5C76', 'cadre institutionnel': '#4A4E8C', 'autre': '#B5A88E', 'prix et subventions': '#C08A2E',

@@ -86,3 +86,37 @@
     addEventListener('hashchange',function(){show(location.hash.slice(1),true)});
     show(location.hash.slice(1),false);}
 })();
+
+/* ---------- Journal : data/journal.json, modifiable directement sur GitHub ---------- */
+(function(){
+  var M=[['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],['January','February','March','April','May','June','July','August','September','October','November','December']];
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function t(a,b){return '<span lang="fr">'+esc(a)+'</span><span lang="en">'+esc(b||a)+'</span>'}
+  function jd(d){var p=String(d).split('-').map(Number),f=M[0][p[1]-1]+' '+p[0],e=M[1][p[1]-1]+' '+p[0];if(p[2]){f=(p[2]===1?'1er':p[2])+' '+f;e=p[2]+' '+e}return '<time datetime="'+esc(d)+'">'+t(f,e)+'</time>'}
+  function url(u){return /^(https:\/\/|[\w-]+\.html)/.test(u||'')?esc(u):'journal.html'}
+  var L=document.querySelectorAll('[data-journal]'),now=document.querySelector('[data-now]');
+  if((L.length||now)&&window.fetch)fetch('data/journal.json').then(function(r){return r.ok?r.json():Promise.reject()}).then(function(J){
+    J.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+    L.forEach(function(o){var n=o.dataset.journal==='all'?J.length:+o.dataset.journal;
+      o.innerHTML=J.slice(0,n).map(function(e){return '<li>'+jd(e.date)+'<div><h3><a href="'+url(e.lien)+'">'+t(e.fr,e.en)+'</a></h3><p>'+t(e.texte_fr,e.texte_en)+'</p></div></li>'}).join('')});
+    if(now&&J[0])now.innerHTML='<a href="'+url(J[0].lien)+'">'+t(J[0].fr,J[0].en)+'</a> '+jd(J[0].date);
+  }).catch(function(){});
+
+  /* Accueil : décisions par filière */
+  var oa=document.getElementById('oa');if(!oa)return;
+  var EN={'Toutes':'All','Coton':'Cotton','Cajou':'Cashew','Soja':'Soybean','Riz':'Rice','Maïs':'Maize','Ananas':'Pineapple','Karité':'Shea','Élevage':'Livestock','Pêche':'Fisheries'};
+  fetch('assets/accueil-obs.json').then(function(r){return r.json()}).then(function(D){
+    var f='Toutes',y='2025',ff=oa.querySelector('.oaf'),bb=oa.querySelector('.oab'),dd=oa.querySelector('.oad');
+    ff.innerHTML=Object.keys(D).map(function(k){return '<button type="button" data-f="'+esc(k)+'">'+t(k,EN[k])+'</button>'}).join('');
+    function draw(){
+      var Y=D[f],ys=Object.keys(Y),mx=Math.max.apply(null,ys.map(function(k){return Y[k].n}));
+      ff.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});
+      bb.innerHTML=ys.map(function(k){return '<button type="button" data-y="'+k+'" aria-pressed="'+(k===y)+'" aria-label="'+k+' : '+Y[k].n+'"><b>'+Y[k].n+'</b><i style="height:'+(Y[k].n/mx*78)+'%"></i><span>'+k+'</span></button>'}).join('');
+      var c=Y[y],h='observatoire-base.html#y0='+y+'&y1='+y+(f==='Toutes'?'':'&f='+encodeURIComponent(f)),n=c.n;
+      dd.innerHTML='<h3>'+t(f==='Toutes'?'Toutes les filières, '+y:f+', '+y,f==='Toutes'?'All value chains, '+y:EN[f]+', '+y)+'</h3>'+(n?'<ol>'+c.t.map(function(e){return '<li><a href="observatoire.html#n='+e[1]+'">'+jd(e[0])+esc(e[2])+'</a></li>'}).join('')+'</ol><a class="lk" href="'+h+'">'+(n===1?t('Voir la décision dans la base','See the decision in the database'):t('Voir les '+n+' décisions','See all '+n+' decisions'))+'</a>':'<p>'+t('Aucune décision relevée cette année-là.','No decision recorded that year.')+'</p>');
+    }
+    ff.onclick=function(e){var b=e.target.closest('button');if(b){f=b.dataset.f;if(!D[f][y].n)y=Object.keys(D[f]).filter(function(k){return D[f][k].n}).pop();draw()}};
+    bb.onclick=function(e){var b=e.target.closest('button');if(b){y=b.dataset.y;draw();bb.querySelector('[data-y="'+y+'"]').focus()}};
+    draw();
+  }).catch(function(){oa.hidden=true});
+})();
