@@ -8,25 +8,31 @@
     fr: { cm: 'Conseil des ministres', texte: 'Lois et décrets', hors: 'Hors Conseil', choc: 'Chocs externes', suivi: 'Décisions suivies', filiere: 'Filière', categorie: 'Catégorie',
       play: 'Lire 2016 → 2026', pause: 'Pause', cat: 'Couleur : catégorie', grp: 'Couleur : groupe', typ: 'Couleur : type de mesure', search: 'Chercher une décision, une filière, un décret…',
       linked: 'éléments liés', decisions: 'décisions et textes', perYear: 'Décisions et textes liés, par année', observed: 'Évolution observée', src: 'Source', open: 'Lire la source officielle',
-      inferred: 'lien déduit du titre', category: 'Catégorie', inst: 'Institution', num: 'Numéro', level: 'Niveau de source', figures: 'Chiffres clés', fil: 'Filières',
+      inferred: 'lien déduit du titre ou du résumé', nom: 'Nominations', nomOut: 'hors nominations', nomMore: 'nominations liées, affichables avec le bouton « Nominations »', same: 'Même mesure, annonce et texte signé', category: 'Catégorie', inst: 'Institution', num: 'Numéro', level: 'Niveau de source', figures: 'Chiffres clés', fil: 'Filières',
       group: 'Groupe', type: 'Type de mesure', status: 'Statut à la fin du mandat', steps: 'Étapes datées', impl: 'Mise en œuvre chiffrée', docEff: 'Effets documentés', proof: 'Niveau de preuve',
       actor: 'Acteur', effect: 'Effet documenté au Bénin', reaction: 'Réaction béninoise connue', chocs: 'Chocs externes liés', list: 'Décisions et textes liés',
       hint: 'Survolez un point pour voir ses liens. Cliquez sur une filière (disque noir) ou une décision pour ouvrir sa fiche. Double-cliquez pour isoler un élément et ses liens.', start: 'Commencer par une filière',
       reading: 'Comment lire', descr: "L'observatoire présente les décisions et les chiffres côte à côte. Il ne mesure pas l'effet d'une décision.", none: 'Aucun résultat', noStats: 'Pas de série statistique reliée à cette filière.',
-      close: 'Fermer', more: 'autres', today: 'à ce jour', dashed: 'Pointillés : lien déduit du titre (la colonne Filière est vide ou générale).',
+      close: 'Fermer', more: 'autres', today: 'à ce jour', dashed: 'Pointillés : lien déduit du titre ou du résumé (la colonne Filière est vide ou générale).',
       path: 'Voir le parcours de la filière', cite: 'Citer', copy: 'Copier', copied: 'Copié', permalink: 'Copier le lien permanent', iso: 'Isolé', exitIso: 'Tout afficher', inNet: 'Voir dans le réseau',
-      auto: 'classement automatique', year: 'Année' },
+      auto: 'classement automatique', year: 'Année',
+      v_cube: 'Perspective', v_carte: 'Vue de dessus', v_frise: 'Frise par filière',
+      c_cube: 'La hauteur indique la date, de 2016 en bas à 2026 en haut.', c_carte: 'Vue de dessus, chaque filière garde la place qu’elle a sur la carte 2D.', c_frise: 'Les filières sont alignées de la plus à la moins fournie, avant les décisions sans filière précise.',
+      hint3: 'Chaque colonne représente une filière, et chaque point est placé à la hauteur de sa date. Un trait horizontal relie une décision aux autres filières qu’elle concerne. Faites glisser pour tourner, puis cliquez sur un point ou un nom pour ouvrir sa fiche.' },
     en: { cm: 'Council of Ministers', texte: 'Laws and decrees', hors: 'Outside Council', choc: 'External shocks', suivi: 'Tracked decisions', filiere: 'Value chain', categorie: 'Category',
       play: 'Play 2016 → 2026', pause: 'Pause', cat: 'Colour: category', grp: 'Colour: group', typ: 'Colour: measure type', search: 'Search a decision, a value chain, a decree…',
       linked: 'linked items', decisions: 'decisions and texts', perYear: 'Linked decisions and texts, by year', observed: 'Observed change', src: 'Source', open: 'Read the official source',
-      inferred: 'link inferred from the title', category: 'Category', inst: 'Institution', num: 'Number', level: 'Source level', figures: 'Key figures', fil: 'Value chains',
+      inferred: 'link inferred from the title or summary', nom: 'Appointments', nomOut: 'appointments excluded', nomMore: 'linked appointments, shown with the “Appointments” button', same: 'Same measure, announcement and signed text', category: 'Category', inst: 'Institution', num: 'Number', level: 'Source level', figures: 'Key figures', fil: 'Value chains',
       group: 'Group', type: 'Measure type', status: 'Status at the end of the term', steps: 'Dated steps', impl: 'Implementation in figures', docEff: 'Documented effects', proof: 'Strength of evidence',
       actor: 'Actor', effect: 'Documented effect in Benin', reaction: 'Known Beninese response', chocs: 'Linked external shocks', list: 'Linked decisions and texts',
       hint: 'Hover a point to see its links. Click a value chain (black disc) or a decision to open its card. Double-click to isolate an item and its links.', start: 'Start with a value chain',
       reading: 'How to read', descr: 'The observatory sets decisions and figures side by side. It does not measure the effect of a decision.', none: 'No result', noStats: 'No statistical series linked to this value chain.',
-      close: 'Close', more: 'more', today: 'to date', dashed: 'Dashed: link inferred from the title (the value-chain column is empty or general).',
+      close: 'Close', more: 'more', today: 'to date', dashed: 'Dashed: link inferred from the title or summary (the value-chain column is empty or general).',
       path: 'See the value chain pathway', cite: 'Cite', copy: 'Copy', copied: 'Copied', permalink: 'Copy the permanent link', iso: 'Isolated', exitIso: 'Show all', inNet: 'See in the network',
-      auto: 'automatic classification', year: 'Year' }
+      auto: 'automatic classification', year: 'Year',
+      v_cube: 'Perspective', v_carte: 'Top view', v_frise: 'Timeline by value chain',
+      c_cube: 'Height shows the date, from 2016 at the bottom to 2026 at the top.', c_carte: 'Seen from above, each value chain keeps its place on the 2D map.', c_frise: 'Value chains are lined up from the most to the least documented, before decisions without a specific value chain.',
+      hint3: 'Each column is a value chain, and each point sits at the height of its date. A horizontal line links a decision to the other value chains it concerns. Drag to rotate, then click a point or a name to open its card.' }
   };
   var t = function (k) { return T[L()][k] || k; };
   var CATC = { 'nominations': '#8A8F98', 'programmes et financements': '#3E5C76', 'cadre institutionnel': '#4A4E8C', 'autre': '#B5A88E', 'prix et subventions': '#C08A2E',
@@ -44,7 +50,8 @@
   var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
   function grpColor(g) { var h = (g * 137.508 + 200) % 360; return 'hsl(' + h.toFixed(0) + ',38%,' + (g % 2 ? 40 : 50) + '%)'; }
   function when(s) { if (!s) return null; var m = String(s).match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/); if (!m) return null; return +m[1] + ((+(m[2] || 1)) - 1) / 12 + ((+(m[3] || 1)) - 1) / 365; }
-  function hashGet() { var o = {}; location.hash.replace(/^#/, '').split('&').forEach(function (p) { var i = p.indexOf('='); if (i > 0) o[decodeURIComponent(p.slice(0, i))] = decodeURIComponent(p.slice(i + 1)); }); return o; }
+  function hashGet() { var o = hashRaw(); if (o.n != null && nodes && nodes[+o.n] && nodes[+o.n].k === 'doublon') o.n = nodes[+o.n].v; return o; }
+  function hashRaw() { var o = {}; location.hash.replace(/^#/, '').split('&').forEach(function (p) { var i = p.indexOf('='); if (i > 0) o[decodeURIComponent(p.slice(0, i))] = decodeURIComponent(p.slice(i + 1)); }); return o; }
   function hashSet(o) { var s = Object.keys(o).filter(function (k) { return o[k] !== '' && o[k] != null; }).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(o[k]); }).join('&'); history.replaceState(null, '', s ? '#' + s : location.pathname); }
   function copyText(txt, btn) {
     var done = function () { if (btn) { var o = btn.textContent; btn.textContent = t('copied'); setTimeout(function () { btn.textContent = o; }, 1400); } };
@@ -55,10 +62,11 @@
 
   var D, nodes, links, nb = {}, hubs = [], groupsById = {}, typeById = {};
   var DOC = { cm: 1, texte: 1, hors: 1, choc: 1, suivi: 1 }, TXT = { cm: 1, texte: 1, hors: 1 };
-  var hooks = [];
+  var hooks = [], NOM = false;                             // NOM : nominations affichées ou non
+  function isNom(n) { return n.c === 'nominations' || (n.k === 'categorie' && n.l === 'Nominations'); }
   var anyRoot = ['ob-graph', 'ob-path', 'ob-link', 'ob-heat', 'ob-base', 'ob-data'].some(function (i) { return $(i); });
   if (!anyRoot) return;
-  fetch('assets/obs-data.json').then(function (r) { return r.json(); }).then(init).catch(function (e) {
+  fetch('assets/obs-data.json?v=11').then(function (r) { return r.json(); }).then(init).catch(function (e) {
     var el = document.querySelector('.obs-root'); if (el) el.insertAdjacentHTML('afterbegin', '<p class="ob-err">' + (L() === 'en' ? 'The observatory data could not be loaded.' : "Les données de l'observatoire n'ont pas pu être chargées.") + '</p>');
     if (window.console) console.error(e);
   });
@@ -67,9 +75,9 @@
     D = data;
     D.groups.forEach(function (g) { groupsById[g.id] = g; });
     D.types.forEach(function (x) { typeById[x.id] = x; });
-    nodes = D.nodes.map(function (n, i) { n.id = i; n.hub = !DOC[n.k]; n.t0 = n.hub ? 2015 : (when(n.k === 'choc' ? n.db : n.d) || 2016.3); nb[i] = []; return n; });
+    nodes = D.nodes.map(function (n, i) { n.id = i; n.hub = n.k === 'filiere' || n.k === 'categorie'; n.t0 = n.hub ? 2015 : (when(n.k === 'choc' ? n.db : n.d) || 2016.3); nb[i] = []; return n; });
     links = D.links.map(function (a) { var l = { source: nodes[a[0]], target: nodes[a[1]], rel: a[2], inf: a[3] }; nb[a[0]].push(l); nb[a[1]].push(l); return l; });
-    nodes.forEach(function (n) { if (n.hub) { hubs.push(n); n.times = nb[n.id].map(function (l) { return l.source.t0; }).sort(function (a, b) { return a - b; }); } });
+    nodes.forEach(function (n) { if (n.hub) { hubs.push(n); var sn = nb[n.id].filter(function (l) { return isNom(n) || !isNom(l.source); }); n.dgv = sn.length; n.times = sn.map(function (l) { return l.source.t0; }).sort(function (a, b) { return a - b; }); } });
     counters();
     if ($('ob-graph')) network();
     if ($('ob-groups')) groupsSection();
@@ -131,6 +139,7 @@
     else if (n.et) h += '<div class="ob-box"><span class="kick">' + t('steps') + '</span><p>' + esc(n.et) + '</p></div>';
     var fl = nb[n.id].filter(function (l) { return l.source === n && l.target.k === 'filiere'; });
     if (fl.length) h += '<span class="kick">' + t('fil') + '</span><div class="ob-pills">' + fl.map(function (l) { return '<button type="button" data-i="' + l.target.id + '"' + (l.inf ? ' class="inf" title="' + t('inferred') + '"' : '') + '>' + esc(l.target.l) + '</button>'; }).join('') + '</div>' + (fl.some(function (l) { return l.inf; }) ? '<p class="mut sm">' + t('dashed') + '</p>' : '');
+    if (n.mm) h += '<span class="kick">' + t('same') + '</span><ul class="ob-list ob-same">' + n.mm.map(function (i) { return li(nodes[i]); }).join('') + '</ul>';
     var u = srcUrl(n);
     h += '<div class="ob-actions">' + (u ? '<a class="ob-src" href="' + esc(u) + '" target="_blank" rel="noopener">' + t('open') + ' ↗</a>' : (n.s ? '<p class="mut sm">' + t('src') + ' : ' + esc(n.s) + '</p>' : '')) + (opts.net ? '<a class="ob-src" href="observatoire.html#n=' + n.id + '">' + t('inNet') + ' →</a>' : '') + '</div>';
     if (n.k !== 'choc') h += citeBlock(n);
@@ -139,7 +148,7 @@
   function hubCard(n, T0) {
     var Tm = T0 == null ? 2026.6 : T0;
     var ls = nb[n.id].map(function (l) { return l.source; }).filter(function (d) { return d.t0 <= Tm; });
-    var docs = ls.filter(function (d) { return TXT[d.k]; }).sort(function (a, b) { return b.t0 - a.t0; });
+    var all = ls.filter(function (d) { return TXT[d.k]; }), docs = all.filter(function (d) { return NOM || isNom(n) || !isNom(d); }).sort(function (a, b) { return b.t0 - a.t0; });
     var chocs = ls.filter(function (d) { return d.k === 'choc'; }), suivis = ls.filter(function (d) { return d.k === 'suivi'; });
     var title = n.k === 'categorie' ? catLabel(n.l) : n.l;
     var h = '<span class="kick"><i class="sh sh-' + n.k + '"></i>' + t(n.k) + '</span><h3 class="big">' + esc(title) + '</h3>';
@@ -157,6 +166,7 @@
     if (chocs.length) h += '<span class="kick">' + t('chocs') + '</span><ul class="ob-list">' + chocs.map(li).join('') + '</ul>';
     h += '<span class="kick">' + t('list') + ' (' + docs.length + ')</span><ul class="ob-list">' + docs.slice(0, 60).map(li).join('') + '</ul>';
     if (docs.length > 60) h += '<p class="mut sm">+ ' + (docs.length - 60) + ' ' + t('more') + '</p>';
+    if (all.length > docs.length) h += '<p class="mut sm">+ ' + (all.length - docs.length) + ' ' + t('nomMore') + '</p>';
     return h;
   }
   function li(d) { return '<li><button type="button" data-i="' + d.id + '"><i class="sh sh-' + d.k + '"></i><span>' + esc(d.l) + '</span><em>' + ((d.d || d.db || '').slice(0, 7)) + '</em></button></li>'; }
@@ -190,7 +200,7 @@
   function picker(input, box, onPick, filter) {
     function run() {
       var q = norm(input.value); if (q.length < 2) { box.innerHTML = ''; return; }
-      var res = nodes.filter(function (n) { return (!filter || filter(n)) && norm(n.l + ' ' + (n.no || '')).indexOf(q) >= 0; }).sort(function (a, b) { return (b.hub - a.hub) || (b.dg - a.dg); }).slice(0, 9);
+      var res = nodes.filter(function (n) { return n.k !== 'doublon' && (!filter || filter(n)) && norm(n.l + ' ' + (n.no || '')).indexOf(q) >= 0; }).sort(function (a, b) { return (b.hub - a.hub) || (b.dg - a.dg); }).slice(0, 9);
       box.innerHTML = res.length ? res.map(function (n) { return '<button type="button" data-i="' + n.id + '"><i class="sh sh-' + n.k + '"></i><span>' + esc(n.l.length > 90 ? n.l.slice(0, 88) + '…' : (n.k === 'categorie' ? catLabel(n.l) : n.l)) + '</span><em>' + (n.d ? n.d.slice(0, 4) : t(n.k)) + '</em></button>'; }).join('') : '<p>' + t('none') + '</p>';
       box.querySelectorAll('button').forEach(function (b) { b.onclick = function () { box.innerHTML = ''; onPick(nodes[+b.dataset.i]); }; });
     }
@@ -203,8 +213,8 @@
   function network() {
     var root = $('ob-graph'), panel = $('ob-panel'), tipEl = $('ob-tip');
     var st = { T: 2026.6, mode: 'cat', types: { cm: 1, texte: 1, hors: 1, choc: 1, suivi: 1 }, hover: null, sel: null, focusCat: null, focusGrp: null, playing: false, view: '2d', iso: null };
-    var G = null, G3 = null, isoSet = null, lastClick = { id: null, t: 0 }, bounds = null, fitK = 1, lastQ = -1;
-    var visible = function (n) { if (isoSet && !isoSet[n.id]) return false; return n.hub || (st.types[n.k] && n.t0 <= st.T); };
+    var G = null, G3 = null, isoSet = null, lastClick = { id: null, t: 0 }, bounds = null, fitK = 1;
+    var visible = function (n) { if (isoSet && !isoSet[n.id]) return false; if (!NOM && isNom(n)) return false; return n.hub || (st.types[n.k] && n.t0 <= st.T); };
     var anyFocus = function () { return st.hover != null || st.sel != null || st.focusCat || st.focusGrp != null; };
     function colorOf(n) { if (st.mode === 'grp') return grpColor(n.g); if (n.k === 'choc') return SHOCK; if (st.mode === 'typ' && n.ty) return TYC[n.ty] || '#999'; return CATC[n.c] || (n.k === 'categorie' ? CATC[n.l.toLowerCase()] : null) || '#8A8F98'; }
     function lit(n) {
@@ -218,8 +228,8 @@
     // --- barre d'outils
     function ui() {
       var bar = $('ob-types');
-      bar.innerHTML = Object.keys(st.types).map(function (k) { var n = nodes.filter(function (x) { return x.k === k; }).length; return '<button type="button" class="ob-chip' + (st.types[k] ? ' on' : '') + '" data-k="' + k + '"><i class="sh sh-' + k + '"></i>' + t(k) + ' <b>' + n + '</b></button>'; }).join('');
-      bar.querySelectorAll('button').forEach(function (b) { b.onclick = function () { st.types[b.dataset.k] = st.types[b.dataset.k] ? 0 : 1; b.classList.toggle('on'); vis3(); }; });
+      bar.innerHTML = Object.keys(st.types).map(function (k) { var n = nodes.filter(function (x) { return x.k === k && (NOM || !isNom(x)); }).length; return '<button type="button" class="ob-chip' + (st.types[k] ? ' on' : '') + '" data-k="' + k + '"><i class="sh sh-' + k + '"></i>' + t(k) + ' <b>' + n + '</b></button>'; }).join('') + '<button type="button" class="ob-chip ob-nom' + (NOM ? ' on' : '') + '" data-nom="1" aria-pressed="' + NOM + '">' + t('nom') + ' <b>' + nodes.filter(function (x) { return x.c === 'nominations'; }).length + '</b></button>';
+      bar.querySelectorAll('button').forEach(function (b) { b.onclick = function () { if (b.dataset.nom) { NOM = !NOM; if (!NOM && st.sel != null && isNom(nodes[st.sel])) clearSel(); ui(); drawHist(); vis3(); if (st.sel != null) showNode(nodes[st.sel]); return; } st.types[b.dataset.k] = st.types[b.dataset.k] ? 0 : 1; b.classList.toggle('on'); vis3(); }; });
       $('ob-color').innerHTML = ['cat', 'typ', 'grp'].map(function (m) { return '<button type="button" data-m="' + m + '"' + (st.mode === m ? ' class="on"' : '') + '>' + t(m) + '</button>'; }).join('');
       $('ob-color').querySelectorAll('button').forEach(function (b) { b.onclick = function () { st.mode = b.dataset.m; st.focusCat = null; st.focusGrp = null; ui(); refresh3(); }; });
       $('ob-view').innerHTML = '<button type="button" data-v="2d"' + (st.view === '2d' ? ' class="on"' : '') + '>2D</button><button type="button" data-v="3d"' + (st.view === '3d' ? ' class="on"' : '') + '>3D</button>';
@@ -230,7 +240,7 @@
     }
     function legend() {
       var el = $('ob-legend'), items;
-      if (st.mode === 'cat') items = Object.keys(CATC).map(function (c) { return '<button type="button" data-c="' + c + '"' + (st.focusCat === c ? ' class="on"' : '') + '><i style="background:' + CATC[c] + '"></i>' + catLabel(c) + '</button>'; });
+      if (st.mode === 'cat') items = Object.keys(CATC).filter(function (c) { return NOM || c !== 'nominations'; }).map(function (c) { return '<button type="button" data-c="' + c + '"' + (st.focusCat === c ? ' class="on"' : '') + '><i style="background:' + CATC[c] + '"></i>' + catLabel(c) + '</button>'; });
       else if (st.mode === 'typ') items = D.types.map(function (x) { return '<button type="button" data-c="' + x.id + '"' + (st.focusCat === x.id ? ' class="on"' : '') + '><i style="background:' + TYC[x.id] + '"></i>' + x[L()] + '</button>'; });
       else items = D.groups.map(function (g) { return '<button type="button" data-g="' + g.id + '"' + (st.focusGrp === g.id ? ' class="on"' : '') + '><i style="background:' + grpColor(g.id) + '"></i>' + g[L()] + '</button>'; });
       el.innerHTML = items.join('') + '<p>' + t('dashed') + (st.mode === 'typ' ? ' ' + (L() === 'en' ? 'Measure types: ' : 'Types de mesure : ') + t('auto') + '.' : '') + '</p>';
@@ -238,9 +248,12 @@
         if (b.dataset.c) st.focusCat = st.focusCat === b.dataset.c ? null : b.dataset.c; else { var g = +b.dataset.g; st.focusGrp = st.focusGrp === g ? null : g; }
         legend(); refresh3(); }; });
     }
-    var hist = YEARS.map(function (y) { return nodes.filter(function (n) { return TXT[n.k] && Math.floor(n.t0) === y; }).length; }), hmx = Math.max.apply(null, hist);
+    function drawHist() {
+    var hist = YEARS.map(function (y) { return nodes.filter(function (n) { return TXT[n.k] && (NOM || !isNom(n)) && Math.floor(n.t0) === y; }).length; }), hmx = Math.max.apply(null, hist);
     $('ob-hist').innerHTML = hist.map(function (c, i) { return '<div class="hb" data-y="' + YEARS[i] + '"><i style="height:' + (8 + 92 * c / hmx).toFixed(1) + '%"></i><span>' + YEARS[i] + '</span><em>' + c + '</em></div>'; }).join('');
-    $('ob-range').oninput = function () { stop(); setT(+this.value); };
+    setT(st.T, true); }
+    drawHist();
+    $('ob-range').oninput = function () { var v = +this.value; stop(); setT(v); };
     $('ob-play').onclick = function () { st.playing ? stop() : play(); };
     $('ob-allp').onclick = function () { stop(); setT(2026.6); };
     picker($('ob-search'), $('ob-results'), function (n) { focus(n); });
@@ -249,11 +262,11 @@
       var prev = st.T; st.T = v; $('ob-range').value = v;
       var full = v >= 2026.5;
       $('ob-yr').textContent = full ? '2016 – 2026' : Math.floor(v);
-      var n = nodes.filter(function (x) { return TXT[x.k] && x.t0 <= v; }).length;
-      $('ob-count').innerHTML = '<b>' + n + '</b> ' + t('decisions') + (full ? '' : ' ' + t('today'));
+      var n = nodes.filter(function (x) { return TXT[x.k] && (NOM || !isNom(x)) && x.t0 <= v; }).length;
+      $('ob-count').innerHTML = '<b>' + n + '</b> ' + t('decisions') + (full ? '' : ' ' + t('today')) + (NOM ? '' : ', ' + t('nomOut'));
       document.querySelectorAll('#ob-hist .hb').forEach(function (b) { b.classList.toggle('on', +b.dataset.y <= v); b.classList.toggle('cur', Math.floor(v) === +b.dataset.y && !full); });
-      if (G3 && st.view === '3d') { var q = Math.floor(v * 6); if (q !== lastQ) { lastQ = q; vis3(); } }
-      if (!silent && G && v > prev && v - prev < .5) links.forEach(function (l) { var s = l.source; if (s.t0 > prev && s.t0 <= v && visible(s)) { if (st.view === '3d') { if (G3 && l.l3) G3.emitParticle(l.l3); } else G.emitParticle(l); s.born = performance.now(); } });
+      if (G3 && st.view === '3d') vis3();
+      if (!silent && G && v > prev && v - prev < .5) links.forEach(function (l) { var s = l.source; if (s.t0 > prev && s.t0 <= v && visible(s)) { if (st.view === '2d') G.emitParticle(l); s.born = performance.now(); } });
     }
     var raf = null, last = 0;
     function play() { st.playing = true; ui(); if (st.T >= 2026.5) setT(2016.25); last = performance.now();
@@ -275,9 +288,10 @@
       .nodeCanvasObject(draw).nodePointerAreaPaint(function (n, c, ctx) { if (!visible(n)) return; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(n.x, n.y, (n.hub ? hubR(n) : 4) + 1.5, 0, 6.3); ctx.fill(); })
       .onNodeHover(function (n) { st.hover = n && visible(n) ? n.id : null; root.style.cursor = n ? 'pointer' : 'grab'; tip(n); })
       .onNodeClick(function (n) { var now = Date.now(); if (lastClick.id === n.id && now - lastClick.t < 380) { isolate(n); lastClick = { id: null, t: 0 }; return; } lastClick = { id: n.id, t: now }; focus(n, true); })
-      .onBackgroundClick(function () { st.sel = null; st.focusCat = null; st.focusGrp = null; legend(); defaultPanel(); refresh3(); hashSet({}); })
+      .onBackgroundClick(clearSel)
       .onZoom(clampView);
     G.d3Force('charge', null); G.d3Force('link', null); G.d3Force('center', null);
+    function clearSel() { st.sel = null; if (st.view === '3d' && G3) G3.reset(); st.focusCat = null; st.focusGrp = null; legend(); defaultPanel(); refresh3(); hashSet({}); }
     function fit(ms, filter) { G.zoomToFit(ms, 36, filter); setTimeout(function () { fitK = G.zoom(); G.minZoom(Math.max(.2, fitK * .7)); }, (ms || 0) + 30); }
     var guard = false;
     function clampView(z) {
@@ -285,7 +299,7 @@
       var cx = Math.min(bounds.x1, Math.max(bounds.x0, c.x)), cy = Math.min(bounds.y1, Math.max(bounds.y0, c.y));
       if (cx !== c.x || cy !== c.y) { guard = true; G.centerAt(cx, cy); guard = false; }
     }
-    window.addEventListener('resize', function () { G.width(root.clientWidth).height(root.clientHeight); if (G3) G3.width($('ob-graph3').clientWidth).height($('ob-graph3').clientHeight); });
+    window.addEventListener('resize', function () { G.width(root.clientWidth).height(root.clientHeight); if (G3 && st.view === '3d') G3.resize(); });
     setTimeout(function () { fit(reduce ? 0 : 700); }, 60);
 
     function draw(n, ctx, k) {
@@ -332,102 +346,75 @@
       tipEl.innerHTML = '<span class="k"><i class="sh sh-' + n.k + '"></i>' + t(n.k) + (n.d ? ' · ' + n.d : '') + '</span><b>' + esc(n.k === 'categorie' ? catLabel(n.l) : n.l) + '</b>' + (n.hub ? '<span class="k">' + deg + ' ' + t('linked') + '</span>' : (n.ty ? '<span class="k">' + esc(typeLabel(n.ty)) + '</span>' : ''));
     }
     ['ob-graph', 'ob-graph3'].forEach(function (id) { $(id).addEventListener('mousemove', function (e) { var b = this.getBoundingClientRect(); tipEl.style.left = Math.min(b.width - 300, e.clientX - b.left + 14) + 'px'; tipEl.style.top = (e.clientY - b.top + 14) + 'px'; }); });
-    $('ob-zin').onclick = function () { if (st.view === '3d') dolly(.7); else G.zoom(G.zoom() * 1.4, 300); };
-    $('ob-zout').onclick = function () { if (st.view === '3d') dolly(1.4); else G.zoom(G.zoom() / 1.4, 300); };
-    $('ob-zfit').onclick = function () { if (st.view === '3d') G3.zoomToFit(600, 30); else fit(600); };
+    $('ob-zin').onclick = function () { if (st.view === '3d') { if (G3) G3.zoom(.75); } else G.zoom(G.zoom() * 1.4, 300); };
+    $('ob-zout').onclick = function () { if (st.view === '3d') { if (G3) G3.zoom(1.33); } else G.zoom(G.zoom() / 1.4, 300); };
+    $('ob-zfit').onclick = function () { if (st.view === '3d') { if (G3) G3.fit(); } else fit(600); };
     function isolate(n) {
       st.iso = n.id; isoSet = {}; isoSet[n.id] = 1; nb[n.id].forEach(function (l) { isoSet[l.source.id] = 1; isoSet[l.target.id] = 1; });
       st.sel = n.id; showNode(n); vis3();
       $('ob-iso').hidden = false; $('ob-iso').innerHTML = '<span>' + t('iso') + ' : <b>' + esc(n.k === 'categorie' ? catLabel(n.l) : n.l.slice(0, 60)) + '</b></span><button type="button">' + t('exitIso') + '</button>';
       $('ob-iso').querySelector('button').onclick = unisolate;
-      if (st.view === '2d') setTimeout(function () { G.zoomToFit(600, 50, function (x) { return isoSet && isoSet[x.id]; }); }, 30); else if (G3) G3.zoomToFit(600, 30, function (o) { return isoSet && isoSet[o.id]; });
+      if (st.view === '2d') setTimeout(function () { G.zoomToFit(600, 50, function (x) { return isoSet && isoSet[x.id]; }); }, 30); else if (G3) G3.fitIds(isoSet);
     }
-    function unisolate() { st.iso = null; isoSet = null; $('ob-iso').hidden = true; vis3(); if (st.view === '2d') fit(600); else if (G3) G3.zoomToFit(600, 30); }
+    function unisolate() { st.iso = null; isoSet = null; $('ob-iso').hidden = true; vis3(); if (st.view === '2d') fit(600); else if (G3) G3.fit(); }
 
     function focus(n, fromClick) {
       if (!n) return; st.sel = n.id; st.focusCat = null; st.focusGrp = null; legend();
       if (isoSet && !isoSet[n.id]) unisolate();
+      if (!NOM && isNom(n)) { NOM = true; ui(); drawHist(); vis3(); }
       if (!visible(n)) { if (DOC[n.k] && !st.types[n.k]) { st.types[n.k] = 1; ui(); } setT(2026.6); }
-      if (st.view === '3d' && G3) { var o = n.n3; if (o && o.x != null) { var dd = n.hub ? 220 : 120, r = 1 + dd / Math.max(1, Math.hypot(o.x, o.y, o.z)); G3.controls().autoRotate = false; G3.cameraPosition({ x: o.x * r, y: o.y * r, z: o.z * r }, o, 900); } refresh3(); }
+      if (st.view === '3d') { if (G3) { G3.focus(n); refresh3(); } }
       else { if (!fromClick || window.innerWidth < 900) G.centerAt(n.x, n.y, 700); if (!fromClick) G.zoom(Math.max(fitK * (n.hub ? 2.2 : 3.5), 1), 800); }
       showNode(n); hashSet({ n: n.id });
     }
     function defaultPanel() {
-      var top = hubs.filter(function (h) { return h.k === 'filiere'; }).sort(function (a, b) { return b.dg - a.dg; }).slice(0, 12);
-      panel.innerHTML = '<div class="ob-p"><span class="kick">' + t('reading') + '</span><p class="lead2">' + t('descr') + '</p><p class="mut">' + t('hint') + '</p>' +
+      var top = hubs.filter(function (h) { return h.k === 'filiere'; }).sort(function (a, b) { return b.dgv - a.dgv; }).slice(0, 12);
+      panel.innerHTML = '<div class="ob-p"><span class="kick">' + t('reading') + '</span><p class="lead2">' + t('descr') + '</p><p class="mut">' + t(st.view === '3d' ? 'hint3' : 'hint') + '</p>' +
         '<ul class="ob-keys">' + ['filiere', 'categorie', 'cm', 'texte', 'hors', 'choc', 'suivi'].map(function (k) { return '<li><i class="sh sh-' + k + '"></i>' + t(k) + '</li>'; }).join('') + '</ul>' +
-        '<span class="kick">' + t('start') + '</span><div class="ob-pills">' + top.map(function (h) { return '<button type="button" data-i="' + h.id + '">' + esc(h.l) + ' <b>' + h.dg + '</b></button>'; }).join('') + '</div></div>';
+        '<span class="kick">' + t('start') + '</span><div class="ob-pills">' + top.map(function (h) { return '<button type="button" data-i="' + h.id + '">' + esc(h.l) + ' <b>' + h.dgv + '</b></button>'; }).join('') + '</div></div>';
       pills();
     }
     function pills() { panel.querySelectorAll('[data-i]').forEach(function (b) { b.onclick = function () { focus(nodes[+b.dataset.i]); }; }); }
     function showNode(n) {
       panel.innerHTML = '<div class="ob-p"><button type="button" class="ob-x" aria-label="' + t('close') + '">×</button>' + (n.hub ? hubCard(n, st.T) : docCard(n)) + '</div>';
-      panel.querySelector('.ob-x').onclick = function () { st.sel = null; defaultPanel(); refresh3(); hashSet({}); };
+      panel.querySelector('.ob-x').onclick = clearSel;
       pills(); wireCite(panel, n); panel.scrollTop = 0;
       if (window.innerWidth < 900) panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     }
 
-    // --- vue 3D (secondaire)
-    var g3el = $('ob-graph3'), labEl = $('ob-labels'), labs = [];
+    // --- vue 3D : plan des filières au sol, hauteur = date (code dans vue3d/cube.js)
+    var g3el = $('ob-graph3'), labEl = $('ob-labels'), cam3 = $('ob-cam');
+    function bar3() {
+      if (!cam3) return; cam3.hidden = st.view !== '3d' || !G3; if (cam3.hidden) return;
+      cam3.innerHTML = '<div class="seg">' + ['cube', 'carte', 'frise'].map(function (v) { return '<button type="button" data-v="' + v + '"' + (G3.view() === v ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + t('v_' + v) + '</button>'; }).join('') + '</div><p>' + t('c_' + G3.view()) + '</p>';
+      cam3.querySelectorAll('button').forEach(function (b) { b.onclick = function () { G3.setView(b.dataset.v); bar3(); }; });
+    }
     function setView(v) {
-      if (v === st.view) return; st.view = v; ui();
-      root.hidden = v === '3d'; g3el.hidden = v !== '3d'; tipEl.hidden = true;
-      if (v === '3d') { G.pauseAnimation(); if (!G3) load3(); else { G3.width(g3el.clientWidth).height(g3el.clientHeight); G3.resumeAnimation(); vis3(); labLoop(); } }
-      else { labEl.innerHTML = ''; labs = []; if (G3) G3.pauseAnimation(); G.resumeAnimation(); }
+      if (v === st.view) return; st.view = v; st.hover = null; ui();
+      root.hidden = v === '3d'; g3el.hidden = v !== '3d'; labEl.hidden = v !== '3d'; tipEl.hidden = true;
+      if (v === '3d') { G.pauseAnimation(); if (!G3) load3(); else { G3.resume(); vis3(); } }
+      else { if (G3) G3.pause(); G.resumeAnimation(); }
+      bar3(); if (st.sel == null) defaultPanel();
     }
     function load3() {
-      g3el.innerHTML = '<p class="ob-err">' + (L() === 'en' ? 'Loading the 3D view…' : 'Chargement de la vue 3D…') + '</p>';
-      var sc = document.createElement('script'); sc.src = 'assets/3d-force-graph.min.js'; sc.onload = build3;
-      sc.onerror = function () { g3el.innerHTML = '<p class="ob-err">' + (L() === 'en' ? 'The 3D view could not be loaded.' : "La vue 3D n'a pas pu être chargée.") + '</p>'; };
+      var msg = function (x) { g3el.innerHTML = '<p class="ob-err">' + x + '</p>'; };
+      msg(L() === 'en' ? 'Loading the 3D view…' : 'Chargement de la vue 3D…');
+      var ko = function () { msg(L() === 'en' ? 'This browser cannot display the 3D view. The 2D view contains the same decisions.' : 'Ce navigateur ne peut pas afficher la vue 3D. La vue 2D contient les mêmes décisions.'); };
+      var sc = document.createElement('script'); sc.src = 'assets/observatoire-3d.min.js?v=2'; sc.onerror = ko;
+      sc.onload = function () { try { g3el.innerHTML = ''; G3 = ObsCube.create(g3el, labEl, { nodes: nodes, nb: nb, visible: visible, lit: lit, colorOf: colorOf, state: st, reduce: reduce, when: when,
+        name: function (n) { return n.k === 'categorie' ? catLabel(n.l) : n.l; }, hover: hover3, click: click3, empty: clearSel }); if (st.view !== '3d') G3.pause(); vis3(); bar3(); if (st.sel != null) G3.focus(nodes[st.sel]); } catch (e) { G3 = null; if (window.console) console.error(e); ko(); } };
       document.head.appendChild(sc);
     }
-    function col3(n) { if (!lit(n)) return DIM; if (st.sel === n.id) return RED; if (n.k === 'filiere') return INK; if (n.k === 'choc') return SHOCK; return colorOf(n); }
-    function size3(n) { if (n.k === 'filiere') return 6 + n.dg * .55; if (n.k === 'categorie') return 3 + n.dg * .2; return n.k === 'choc' ? 2.6 : n.k === 'suivi' ? 1.8 : 1; }
-    function dolly(f) { var c = G3.cameraPosition(); G3.cameraPosition({ x: c.x * f, y: c.y * f, z: c.z * f }, null, 400); }
-    function build3() {
-      g3el.innerHTML = '';
-      var n3 = nodes.map(function (n) { var o = { id: n.id, ref: n, x: n.x * .35, y: n.y * .35, z: (n.hub ? 0 : (n.t0 - 2021) * 18) }; n.n3 = o; return o; });
-      var l3 = links.map(function (l) { var o = { source: l.source.id, target: l.target.id, ref: l }; l.l3 = o; return o; });
-      G3 = ForceGraph3D({ controlType: 'orbit' })(g3el).backgroundColor('#FCFCFA').showNavInfo(false).width(g3el.clientWidth).height(g3el.clientHeight)
-        .graphData({ nodes: n3, links: l3 }).nodeLabel(null).nodeRelSize(2.6).nodeResolution(16).nodeOpacity(1)
-        .nodeVal(function (o) { return size3(o.ref); })
-        .linkDirectionalParticleWidth(1.8).linkDirectionalParticleSpeed(.012).linkDirectionalParticleColor(function () { return RED; })
-        .linkOpacity(.3).warmupTicks(reduce ? 160 : 100).cooldownTicks(reduce ? 0 : 100)
-        .onNodeHover(function (o) { st.hover = o ? o.id : null; g3el.style.cursor = o ? 'pointer' : 'grab'; tip(o && o.ref); refresh3(); })
-        .onNodeClick(function (o) { var now = Date.now(); if (lastClick.id === o.id && now - lastClick.t < 380) { isolate(o.ref); lastClick = { id: null, t: 0 }; return; } lastClick = { id: o.id, t: now }; focus(o.ref, true); })
-        .onBackgroundClick(function () { st.sel = null; st.focusCat = null; st.focusGrp = null; legend(); defaultPanel(); refresh3(); });
-      G3.d3Force('charge').strength(function (o) { return o.ref.hub ? -220 : -8; });
-      G3.d3Force('link').distance(function (l) { return l.ref.target.k === 'categorie' ? 60 : 24; });
-      var c = G3.controls(); c.autoRotate = !reduce; c.autoRotateSpeed = .5; c.enableDamping = true; c.minDistance = 60; c.maxDistance = 2200; c.addEventListener('start', function () { c.autoRotate = false; });
-      G3.onEngineStop(function () { if (!G3._fit) { G3._fit = 1; G3.zoomToFit(reduce ? 0 : 900, 20); } });
-      vis3(); labLoop();
-    }
-    function refresh3() {
-      if (!G3) return; var foc = anyFocus();
-      G3.nodeColor(function (o) { return col3(o.ref); })
-        .linkColor(function () { return foc ? RED : '#B9B9B2'; })
-        .linkWidth(function () { return foc ? .9 : 0; })
-        .linkVisibility(function (l) { return visible(l.ref.source) && visible(l.ref.target) && (!foc || (lit(l.ref.source) && lit(l.ref.target))); });
-    }
-    function vis3() { if (!G3) return; G3.nodeVisibility(function (o) { return visible(o.ref); }); refresh3(); }
-    function labLoop() {
-      if (!G3 || st.view !== '3d') return;
-      if (!labs.length) { labEl.innerHTML = ''; hubs.forEach(function (h) { var d = document.createElement('span'); d.className = 'lab3 ' + h.k; labEl.appendChild(d); labs.push([h, d]); }); }
-      labs.forEach(function (p) {
-        var h = p[0], d = p[1], o = h.n3; if (!o || o.x == null) return;
-        var txt = h.k === 'categorie' ? catLabel(h.l) : h.l; if (d.textContent !== txt) d.textContent = txt;
-        var sc = G3.graph2ScreenCoords(o.x, o.y, o.z);
-        d.style.transform = 'translate(' + sc.x.toFixed(1) + 'px,' + sc.y.toFixed(1) + 'px) translate(-50%,10px)';
-        d.style.opacity = visible(h) && lit(h) ? 1 : .15;
-      });
-      requestAnimationFrame(labLoop);
-    }
+    function hover3(n) { var id = n ? n.id : null; if (st.hover === id) return; st.hover = id; tip(n); refresh3(); }
+    function click3(n) { var now = Date.now(); if (lastClick.id === n.id && now - lastClick.t < 380) { isolate(n); lastClick = { id: null, t: 0 }; return; } lastClick = { id: n.id, t: now }; focus(n, true); }
+    function refresh3() { if (G3) G3.refresh(); }
+    function vis3() { if (G3) { G3.time(st.playing); G3.refresh(); } }
 
     ui(); defaultPanel();
     var h0 = hashGet();
     if (h0.n != null && nodes[+h0.n]) setTimeout(function () { focus(nodes[+h0.n]); }, 800);
     else if (!reduce) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(play, 900); } }, { threshold: .45 }); io.observe(root); }
-    hooks.push(function () { ui(); if (st.sel != null) showNode(nodes[st.sel]); else defaultPanel(); });
+    hooks.push(function () { ui(); bar3(); if (G3) G3.names(); if (st.sel != null) showNode(nodes[st.sel]); else defaultPanel(); });
   }
 
   /* ---------- groupes et chronologie (page réseau) ---------- */
@@ -435,7 +422,7 @@
     function render() {
       var el = $('ob-groups'), mx = D.groups[0].n;
       el.innerHTML = D.groups.map(function (g) { return '<div class="ob-g"><i style="background:' + grpColor(g.id) + '"></i><b>' + esc(g[L()]) + '</b><span class="mut">' + g.docs + ' ' + t('decisions') + (g.chocs ? ' · ' + g.chocs + ' ' + t('choc').toLowerCase() : '') + '</span><span class="gbar"><span style="width:' + (100 * g.n / mx).toFixed(0) + '%;background:' + grpColor(g.id) + '"></span></span></div>'; }).join('');
-      var q = $('ob-quality'); if (q) q.innerHTML = '<b>' + D.meta.extracted + ' %</b> ' + (L() === 'en' ? 'of the links are read directly from the database (value-chain or category column);' : 'des liens sont lus directement dans la base (colonne Filière ou Catégorie) ;') + ' <b>' + D.meta.inferred + ' %</b> ' + (L() === 'en' ? 'are inferred from the title and drawn dashed.' : 'sont déduits du titre et tracés en pointillés.');
+      var q = $('ob-quality'); if (q) q.innerHTML = '<b>' + D.meta.extracted + ' %</b> ' + (L() === 'en' ? 'of the links are read directly from the database (value-chain or category column);' : 'des liens sont lus directement dans la base (colonne Filière ou Catégorie) ;') + ' <b>' + D.meta.inferred + ' %</b> ' + (L() === 'en' ? 'are inferred from the title or summary and drawn dashed.' : 'sont déduits du titre ou du résumé et tracés en pointillés.');
     }
     render(); hooks.push(render);
   }
@@ -473,7 +460,7 @@
     var detail = $('ob-path-detail');
     function chips() {
       var fl = hubs.filter(function (h) { return h.k === 'filiere'; }).sort(function (a, b) { return a.l.localeCompare(b.l, 'fr'); });
-      $('ob-path-chips').innerHTML = fl.map(function (h) { var on = sel.indexOf(h) >= 0; return '<button type="button" class="ob-chip' + (on ? ' on' : '') + '" data-i="' + h.id + '">' + esc(h.l) + ' <b>' + h.dg + '</b></button>'; }).join('');
+      $('ob-path-chips').innerHTML = fl.map(function (h) { var on = sel.indexOf(h) >= 0; return '<button type="button" class="ob-chip' + (on ? ' on' : '') + '" data-i="' + h.id + '">' + esc(h.l) + ' <b>' + h.dgv + '</b></button>'; }).join('');
       $('ob-path-chips').querySelectorAll('button').forEach(function (b) { b.onclick = function () {
         var h = nodes[+b.dataset.i], i = sel.indexOf(h);
         if (i >= 0) { if (sel.length > 1) sel.splice(i, 1); } else { if (sel.length >= 3) sel.shift(); sel.push(h); }
@@ -716,8 +703,8 @@
   function dataPage() {
     function render() {
       var m = D.meta, c = m.counts;
-      var cite = 'Akomedi, M. (2026). Observatoire des décisions agricoles du Bénin, 2016-2026 (version 1.0) [Base de données]. ' + OBS_URL;
-      var bibo = '@misc{akomedi2026observatoire,\n  author = {Akomedi, Moudjibou},\n  title = {Observatoire des décisions agricoles du Bénin, 2016-2026},\n  year = {2026},\n  version = {1.0},\n  howpublished = {Base de données en ligne},\n  url = {' + OBS_URL + '}\n}';
+      var cite = 'Akomedi, M. (2026). Observatoire des décisions agricoles du Bénin, 2016-2026 (version 1.1) [Base de données]. ' + OBS_URL;
+      var bibo = '@misc{akomedi2026observatoire,\n  author = {Akomedi, Moudjibou},\n  title = {Observatoire des décisions agricoles du Bénin, 2016-2026},\n  year = {2026},\n  version = {1.1},\n  howpublished = {Base de données en ligne},\n  url = {' + OBS_URL + '}\n}';
       $('ob-dcite').textContent = cite; $('ob-dbib').textContent = bibo;
       $('ob-dcopy').onclick = function () { copyText(cite, this); }; $('ob-dbibcopy').onclick = function () { copyText(bibo, this); };
       $('ob-dstats').innerHTML = [[c.cm, t('cm')], [c.texte, t('texte')], [c.hors, t('hors')], [c.choc, t('choc')], [c.suivi, t('suivi')], [m.n_links, L() === 'en' ? 'links' : 'liens']].map(function (p) { return '<div><b>' + p[0] + '</b><span>' + p[1] + '</span></div>'; }).join('');
