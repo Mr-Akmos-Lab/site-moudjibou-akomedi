@@ -17,7 +17,7 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=23">
+<link rel="stylesheet" href="assets/site.css?v=24">
 </head>
 <body>
 <a href="#main" style="position:absolute;left:-999px"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
@@ -33,11 +33,11 @@
 <h2 class="ob-h2"><span lang="fr">Télécharger</span><span lang="en">Download</span></h2>
 <div class="ob-dl">
 <a href="data/observatoire_decisions.csv" download><b>observatoire_decisions.csv</b><span><span lang="fr">Une ligne par décision, texte, choc ou fiche de suivi, avec filières, catégorie, type de mesure et source.</span><span lang="en">One row per decision, text, shock or tracking sheet, with value chains, category, measure type and source.</span></span></a>
-<a href="data/observatoire_liens.csv" download><b>observatoire_liens.csv</b><span><span lang="fr">Les liens entre éléments et filières ou catégories, avec leur origine (lu dans la base ou déduit du titre).</span><span lang="en">Links between items and value chains or categories, with their origin (read from the database or inferred from the title).</span></span></a>
+<a href="data/observatoire_liens.csv" download><b>observatoire_liens.csv</b><span><span lang="fr">Les liens entre éléments et filières ou catégories, avec leur origine (lu dans la base, ou déduit du titre ou du résumé).</span><span lang="en">Links between items and value chains or categories, with their origin (read from the database, or inferred from the title or summary).</span></span></a>
 <a href="data/dictionnaire_des_variables.csv" download><b>dictionnaire_des_variables.csv</b><span><span lang="fr">La définition de chaque colonne.</span><span lang="en">The definition of each column.</span></span></a>
 <a href="data/Observatoire_decisions_agricoles_CM_2016_2026.xlsx" download><b>Observatoire_decisions_agricoles_CM_2016_2026.xlsx</b><span><span lang="fr">Le classeur de travail : décisions, lois et décrets, hors Conseil, contexte externe, suivi, indicateurs et séries DSA, PAM, Banque mondiale.</span><span lang="en">The working file: decisions, laws and decrees, outside the Council, external context, tracking, indicators and DSA, WFP, World Bank series.</span></span></a>
 </div>
-<p class="note"><span lang="fr">Licence : Creative Commons Attribution 4.0 (CC BY 4.0). Version 1.0 du 15 décembre 2026.</span><span lang="en">Licence: Creative Commons Attribution 4.0 (CC BY 4.0). Version 1.0 of 15 December 2026.</span></p>
+<p class="note"><span lang="fr">Licence : Creative Commons Attribution 4.0 (CC BY 4.0). Version 1.1 du 23 décembre 2026. Les changements depuis la version 1.0 sont listés dans l'onglet « Révision 1.1 » du classeur.</span><span lang="en">Licence: Creative Commons Attribution 4.0 (CC BY 4.0). Version 1.1 of 23 December 2026. Changes since version 1.0 are listed in the “Révision 1.1” sheet of the working file.</span></p>
 <h2 class="ob-h2"><span lang="fr">Citer l'observatoire</span><span lang="en">Cite the observatory</span></h2>
 <div class="ob-citebox"><p id="ob-dcite"></p><button type="button" class="btn" id="ob-dcopy"><span lang="fr">Copier</span><span lang="en">Copy</span></button></div>
 <div class="ob-citebox"><pre id="ob-dbib"></pre><button type="button" class="btn" id="ob-dbibcopy"><span lang="fr">Copier le BibTeX</span><span lang="en">Copy BibTeX</span></button></div>
@@ -49,16 +49,17 @@
 <div class="obm-grid">
 <div><h3><span lang="fr">Décisions</span><span lang="en">Decisions</span></h3><p><span lang="fr">Les 408 comptes rendus du Conseil des ministres publiés par le Secrétariat général du Gouvernement (SGG) ont été lus en entier. Parmi eux, 182 documents scannés ont été lus par reconnaissance de caractères. S'y ajoutent les lois et décrets de la documenthèque du SGG et les décisions publiées hors Conseil (Douanes, ministères, interprofessions).</span><span lang="en">All 408 Council of Ministers minutes published by the General Secretariat of the Government (SGG) were read in full. Of these, 182 scanned documents were read through character recognition. Laws and decrees from the SGG library and decisions published outside the Council (Customs, ministries, inter-branch bodies) are added.</span></p></div>
 <div><h3><span lang="fr">Statistiques</span><span lang="en">Statistics</span></h3><p><span lang="fr">La production et le cheptel viennent de la DSA/MAEP, et les prix de détail du PAM (Global Food Prices). Les indicateurs nationaux sont ceux de la Banque mondiale. Les chiffres sont repris tels que publiés, et les ruptures de série connues sont signalées.</span><span lang="en">Production and livestock data come from DSA/MAEP, and retail prices from WFP (Global Food Prices). National indicators are those of the World Bank. Figures are shown as published, and known series breaks are flagged.</span></p></div>
-<div><h3><span lang="fr">Lecture</span><span lang="en">Reading</span></h3><p><span lang="fr">Une décision et un chiffre affichés côte à côte ne prouvent pas que l'une a causé l'autre. Les liens en pointillés sont déduits du titre, et les textes des décisions sont en français, tels que publiés.</span><span lang="en">A decision and a figure shown side by side do not prove that one caused the other. Dashed links are inferred from the title, and decision texts are in French, as published.</span></p></div>
+<div><h3><span lang="fr">Lecture</span><span lang="en">Reading</span></h3><p><span lang="fr">Une décision et un chiffre affichés côte à côte ne prouvent pas que l'une a causé l'autre. Les liens en pointillés sont déduits du titre ou du résumé, et les textes des décisions sont en français, tels que publiés.</span><span lang="en">A decision and a figure shown side by side do not prove that one caused the other. Dashed links are inferred from the title or summary, and decision texts are in French, as published.</span></p></div>
+<div><h3><span lang="fr">Annonce et texte signé</span><span lang="en">Announcement and signed text</span></h3><p><span lang="fr">Une même mesure peut être annoncée en Conseil des ministres puis publiée sous forme de décret. Les deux textes gardent chacun leur fiche, et un identifiant commun, mesure_id, permet de les compter une seule fois.</span><span lang="en">The same measure can be announced in the Council of Ministers, then published as a decree. Each text keeps its own card, and a shared identifier, mesure_id, makes it possible to count them only once.</span></p></div>
 </div>
 <p class="note"><span lang="fr">La lecture des comptes rendus et le classement des décisions ont été réalisés avec l'assistance d'une intelligence artificielle, puis contrôlés.</span><span lang="en">The minutes were read and the decisions sorted with the assistance of artificial intelligence, then checked.</span></p>
 <p class="note"><span lang="fr">Pour signaler une erreur ou une décision manquante, écrivez à</span><span lang="en">To report an error or a missing decision, write to</span> <a href="mailto:moudjiboua@gmail.com?subject=Observatoire%20%3A%20signalement">moudjiboua@gmail.com</a>.</p>
-</section><script src="assets/observatoire.js" defer></script>
+</section><script src="assets/observatoire.js?v=3" defer></script>
 </main>
 <footer><div class="wrap">
 <span>© <span id="year">2026</span> Moudjibou AKOMEDI · Abomey-Calavi, <span lang="fr">Bénin</span><span lang="en">Benin</span></span>
 <span><a href="https://orcid.org/0009-0001-0422-5376">ORCID</a> · <a href="https://www.linkedin.com/in/moudjibou-akomedi-8b93a318b/">LinkedIn</a> · <a href="https://www.researchgate.net/profile/Moudjibou-Akomedi">ResearchGate</a> · <a class="fmail" href="mailto:moudjiboua@gmail.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>moudjiboua@gmail.com</a></span>
 </div></footer>
-<script src="assets/site.js?v=23"></script>
+<script src="assets/site.js?v=24"></script>
 </body>
 </html>
