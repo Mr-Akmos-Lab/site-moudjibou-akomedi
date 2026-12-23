@@ -1,17 +1,17 @@
 ﻿fichier;variable;definition
-observatoire_decisions.csv;id;"Identifiant de l'élément, stable pour la version 1.0 ; utilisé dans les liens permanents."
+observatoire_decisions.csv;id;"Identifiant de l'élément, stable d'une version à l'autre ; utilisé dans les liens permanents."
 observatoire_decisions.csv;nature;Conseil des ministres, loi ou décret, hors Conseil des ministres, choc externe, décision suivie.
-observatoire_decisions.csv;date;Date de la décision ou début du choc (AAAA-MM-JJ, parfois AAAA ou AAAA-MM).
+observatoire_decisions.csv;date;Date de la décision ou début du choc (AAAA-MM-JJ, parfois AAAA ou AAAA-MM). Vide si la source ne la donne pas.
 observatoire_decisions.csv;date_fin;Fin du choc externe, si connue.
 observatoire_decisions.csv;annee;Année.
 observatoire_decisions.csv;intitule;Intitulé tel que publié.
 observatoire_decisions.csv;type_de_texte;Décision, communication, décret, loi, arrêté, communiqué…
 observatoire_decisions.csv;numero;Numéro officiel du texte, si connu.
 observatoire_decisions.csv;institution_ou_acteur;Institution émettrice, ou acteur du choc externe.
-observatoire_decisions.csv;categorie;Catégorie de la base (11 catégories).
-observatoire_decisions.csv;type_de_mesure;Type de mesure, classement automatique sur le titre puis le résumé.
+observatoire_decisions.csv;categorie;Catégorie de la base (11 catégories). Les agréments et cessions d'usines sont dans « programmes et financements ».
+observatoire_decisions.csv;type_de_mesure;Type de mesure, classement automatique sur le titre puis le résumé, revu pour les agréments d'usines.
 observatoire_decisions.csv;orientation;Orientation du type de mesure : producteurs, consommateurs, commerce, gouv (gouvernance et institutions), autre.
-observatoire_decisions.csv;filieres;"Filières reliées ; « (déduit) » : lien déduit du titre parce que la colonne Filière d'origine est vide ou générale."
+observatoire_decisions.csv;filieres;"Filières ou domaines reliés ; « (déduit) » : lien déduit du titre ou du résumé parce que la colonne Filière d'origine est vide ou générale. « Ensemble du secteur » : mesure ou institution commune à toutes les filières. Vide : foncier général, forêts, biosécurité."
 observatoire_decisions.csv;filiere_brute;Colonne Filière telle que saisie dans le classeur.
 observatoire_decisions.csv;resume;Résumé de la décision.
 observatoire_decisions.csv;chiffres_cles;Chiffres cités dans le texte.
@@ -19,11 +19,14 @@ observatoire_decisions.csv;statut_fin_de_mandat;Décisions suivies : statut au 2
 observatoire_decisions.csv;etapes_datees;Décisions suivies : étapes datées.
 observatoire_decisions.csv;effet_documente;"Effet documenté par une source (chocs) ou effets documentés (décisions suivies) ; repris des sources, non estimé par l’observatoire."
 observatoire_decisions.csv;reaction_beninoise;Chocs : réaction béninoise connue.
-observatoire_decisions.csv;niveau_de_source;Officiel, scan lu par reconnaissance de caractères, seconde lecture, presse… (ou niveau de preuve pour les décisions suivies).
+observatoire_decisions.csv;niveau_de_source;Officiel, scan lu par reconnaissance de caractères, seconde lecture, bailleur, presse… (ou niveau de preuve pour les décisions suivies).
 observatoire_decisions.csv;source;Adresse de la source.
-observatoire_decisions.csv;groupe;Groupe de décisions liées, repéré automatiquement à partir des liens.
+observatoire_decisions.csv;groupe;Groupe de décisions liées, repéré automatiquement à partir des liens (version 1.0).
 observatoire_decisions.csv;lien_observatoire;Lien permanent vers l'élément dans l'observatoire.
+observatoire_decisions.csv;mesure_id;"Identifiant commun à l'annonce en Conseil des ministres et aux textes signés d'un même acte. Pour compter des mesures et non des textes, garder une ligne par mesure_id ; les lignes sans mesure_id comptent chacune pour une."
+observatoire_decisions.csv;categorie_version_1_0;Catégorie de la version 1.0, quand elle a changé.
+observatoire_decisions.csv;revision_1_1;"Champs revus dans la version 1.1 ; le détail est dans l’onglet « Révision 1.1 » du classeur."
 observatoire_liens.csv;id_element;Identifiant de l’élément (voir observatoire_decisions.csv).
-observatoire_liens.csv;relation;concerne, relève de, touche, suit la décision.
+observatoire_liens.csv;relation;concerne, relève de, touche, suit la décision, même mesure.
 observatoire_liens.csv;id_cible;Identifiant de la filière, de la catégorie ou de la décision cible.
-observatoire_liens.csv;origine_du_lien;lu dans la base ou déduit du titre.
+observatoire_liens.csv;origine_du_lien;lu dans la base, déduit du titre ou du résumé, ou rapproché à la relecture.
