@@ -585,3 +585,7 @@ dialog.dlg::backdrop{background:rgba(26,26,26,.42)}
 .chif{margin:36px 0;padding:28px 0 20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}.chif dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 32px}.chif dt{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,4vw,46px);letter-spacing:-.035em;line-height:1}.chif dd{margin:10px 0 0;font-size:16px;line-height:1.5;color:var(--grey)}.chif p{margin:20px 0 0;font-size:15px;color:var(--grey)}
 .srcs{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;font-size:16px;line-height:1.6}.srcs h2{font-family:inherit;font-weight:600;font-size:16px;letter-spacing:0;margin:0 0 8px}.srcs ul{margin:0;padding:0;list-style:none}.srcs li{padding:6px 0}
 @media(min-width:1100px){.corps .cite,.chif{margin-left:-80px;margin-right:-80px}}
+.ans.dates li{grid-template-columns:96px minmax(0,1fr)}
+.obt p+p{margin-top:14px}
+.hero:has(.now){padding-bottom:72px}
+@media(max-width:900px){.hero:has(.now){padding-bottom:48px}}
