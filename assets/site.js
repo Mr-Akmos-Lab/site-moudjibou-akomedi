@@ -109,6 +109,16 @@
     V.innerHTML=J.filter(function(e){return /^[\w-]{6,20}$/.test(e.video||'')}).map(function(e){return '<li><a href="https://youtu.be/'+e.video+'"><h3>'+t(e.fr,e.en)+'</h3><p>'+t(e.texte_fr,e.texte_en)+'</p><span>'+jd(e.date)+'</span></a></li>'}).join('');
   }).catch(function(){});
 
+  /* Fil du Journal : les nouvelles et les vidéos ajoutées dans data/ s'y placent à leur date */
+  var F=document.querySelector('[data-fil]');
+  if(F&&window.fetch)Promise.all(['data/journal.json','data/videos.json'].map(function(u){return fetch(u).then(function(r){return r.ok?r.json():Promise.reject()})})).then(function(R){
+    var A=R[0].map(function(e){return[e,url(e.lien),'']}).concat(R[1].filter(function(e){return /^[\w-]{6,20}$/.test(e.video||'')}).map(function(e){return[e,'https://youtu.be/'+e.video,'<p class="par">'+t('Vidéo','Video')+'</p>']}));
+    F.querySelectorAll('[data-act]').forEach(function(l){l.remove()});
+    A.sort(function(a,b){return a[0].date<b[0].date?1:a[0].date>b[0].date?-1:0}).forEach(function(x){var e=x[0],l=document.createElement('li');l.dataset.d=e.date;l.dataset.act='';
+      l.innerHTML=jd(e.date)+'<div><h3><a href="'+x[1]+'">'+t(e.fr,e.en)+'</a></h3><p>'+t(e.texte_fr,e.texte_en)+'</p>'+x[2]+'</div>';
+      F.insertBefore(l,[].find.call(F.children,function(c){return c.dataset.d<e.date})||null)});
+  }).catch(function(){});
+
   /* Accueil : décisions par filière */
   var oa=document.getElementById('oa');if(!oa)return;
   var EN={'Toutes':'All','Coton':'Cotton','Cajou':'Cashew','Soja':'Soybean','Riz':'Rice','Maïs':'Maize','Ananas':'Pineapple','Karité':'Shea','Élevage':'Livestock','Pêche':'Fisheries'};
