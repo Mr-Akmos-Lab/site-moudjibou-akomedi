@@ -9,7 +9,7 @@ observatoire_decisions.csv;type_de_texte;Décision, communication, décret, loi,
 observatoire_decisions.csv;numero;Numéro officiel du texte, si connu.
 observatoire_decisions.csv;institution_ou_acteur;Institution émettrice, ou acteur du choc externe.
 observatoire_decisions.csv;categorie;Catégorie de la base (11 catégories).
-observatoire_decisions.csv;type_de_mesure;Type de mesure, classement automatique sur le titre puis le résumé, en cours de vérification.
+observatoire_decisions.csv;type_de_mesure;Type de mesure, classement automatique sur le titre puis le résumé.
 observatoire_decisions.csv;orientation;Orientation du type de mesure : producteurs, consommateurs, commerce, gouv (gouvernance et institutions), autre.
 observatoire_decisions.csv;filieres;"Filières reliées ; « (déduit) » : lien déduit du titre parce que la colonne Filière d'origine est vide ou générale."
 observatoire_decisions.csv;filiere_brute;Colonne Filière telle que saisie dans le classeur.
