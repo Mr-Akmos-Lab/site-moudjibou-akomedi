@@ -102,6 +102,13 @@
     if(now&&J[0])now.innerHTML='<a href="'+url(J[0].lien)+'">'+t(J[0].fr,J[0].en)+'</a> '+jd(J[0].date);
   }).catch(function(){});
 
+  /* Vidéos : data/videos.json, modifiable directement sur GitHub */
+  var V=document.querySelector('[data-videos]');
+  if(V&&window.fetch)fetch('data/videos.json').then(function(r){return r.ok?r.json():Promise.reject()}).then(function(J){
+    J.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+    V.innerHTML=J.filter(function(e){return /^[\w-]{6,20}$/.test(e.video||'')}).map(function(e){return '<li><a href="https://youtu.be/'+e.video+'"><h3>'+t(e.fr,e.en)+'</h3><p>'+t(e.texte_fr,e.texte_en)+'</p><span>'+jd(e.date)+'</span></a></li>'}).join('');
+  }).catch(function(){});
+
   /* Accueil : décisions par filière */
   var oa=document.getElementById('oa');if(!oa)return;
   var EN={'Toutes':'All','Coton':'Cotton','Cajou':'Cashew','Soja':'Soybean','Riz':'Rice','Maïs':'Maize','Ananas':'Pineapple','Karité':'Shea','Élevage':'Livestock','Pêche':'Fisheries'};
@@ -119,4 +126,18 @@
     bb.onclick=function(e){var b=e.target.closest('button');if(b){y=b.dataset.y;draw();bb.querySelector('[data-y="'+y+'"]').focus()}};
     draw();
   }).catch(function(){oa.hidden=true});
+})();
+
+/* Réalisations : catégories */
+(function(){
+  var c=document.querySelector('.cats');if(!c)return;
+  var w=document.getElementById('tout'),L=[].slice.call(c.querySelectorAll('a')),S=[].slice.call(w.querySelectorAll('.rcat'));
+  function show(k){
+    if(!S.some(function(s){return s.id===k}))k='tout';
+    L.forEach(function(a){if(a.getAttribute('href')==='#'+k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+    S.forEach(function(s){s.hidden=k!=='tout'&&s.id!==k});w.classList.toggle('filtre',k!=='tout');
+  }
+  c.onclick=function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var k=a.getAttribute('href').slice(1);history.replaceState(null,'',k==='tout'?location.pathname+location.search:'#'+k);show(k)};
+  addEventListener('hashchange',function(){show(location.hash.slice(1))});
+  show(location.hash.slice(1));
 })();
