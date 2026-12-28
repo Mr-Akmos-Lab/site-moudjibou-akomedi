@@ -4,7 +4,7 @@
   function setLang(l){html.setAttribute('lang',l);try{localStorage.setItem('lang',l)}catch(e){}
     document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l);b.setAttribute('aria-pressed',b.dataset.l===l)});
     var t=document.querySelector('meta[name=title-'+l+']');if(t)document.title=t.content;}
-  setLang(saved||((navigator.language||'fr').slice(0,2)==='en'?'en':'fr'));
+  setLang(saved==='en'?'en':'fr'); // français par défaut pour tous, anglais au clic : Google lisait le site en anglais (28/12/2026)
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
   var top=document.querySelector('.top');
   addEventListener('scroll',function(){top&&top.classList.toggle('scrolled',scrollY>8)},{passive:true});
