@@ -93,7 +93,7 @@
   function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function t(a,b){return '<span lang="fr">'+esc(a)+'</span><span lang="en">'+esc(b||a)+'</span>'}
   function jd(d){var p=String(d).split('-').map(Number),f=M[0][p[1]-1]+' '+p[0],e=M[1][p[1]-1]+' '+p[0];if(p[2]){f=(p[2]===1?'1er':p[2])+' '+f;e=p[2]+' '+e}return '<time datetime="'+esc(d)+'">'+t(f,e)+'</time>'}
-  function url(u){return /^(https:\/\/|[\w-]+\.html)/.test(u||'')?esc(u):'journal.html'}
+  function url(u){return /^(https:\/\/|[\w-]+\.html)/.test(u||'')?esc(u.replace(/^([\w-]+)\.html/,'$1')):'journal'}
   var L=document.querySelectorAll('[data-journal]'),now=document.querySelector('[data-now]');
   if((L.length||now)&&window.fetch)fetch('data/journal.json').then(function(r){return r.ok?r.json():Promise.reject()}).then(function(J){
     J.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
@@ -129,8 +129,8 @@
       var Y=D[f],ys=Object.keys(Y),mx=Math.max.apply(null,ys.map(function(k){return Y[k].n}));
       ff.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});
       bb.innerHTML=ys.map(function(k){return '<button type="button" data-y="'+k+'" aria-pressed="'+(k===y)+'" aria-label="'+k+' : '+Y[k].n+'"><b>'+Y[k].n+'</b><i style="height:'+(Y[k].n/mx*78)+'%"></i><span>'+k+'</span></button>'}).join('');
-      var c=Y[y],h='observatoire-base.html#y0='+y+'&y1='+y+(f==='Toutes'?'':'&f='+encodeURIComponent(f)),n=c.n;
-      dd.innerHTML='<h3>'+t(f==='Toutes'?'Toutes les filières, '+y:f+', '+y,f==='Toutes'?'All value chains, '+y:EN[f]+', '+y)+'</h3>'+(n?'<ol>'+c.t.map(function(e){return '<li><a href="observatoire.html#n='+e[1]+'">'+jd(e[0])+esc(e[2])+'</a></li>'}).join('')+'</ol><a class="lk" href="'+h+'">'+(n===1?t('Voir la décision dans la base','See the decision in the database'):t('Voir les '+n+' décisions','See all '+n+' decisions'))+'</a>':'<p>'+t('Aucune décision relevée cette année-là.','No decision recorded that year.')+'</p>');
+      var c=Y[y],h='observatoire-base#y0='+y+'&y1='+y+(f==='Toutes'?'':'&f='+encodeURIComponent(f)),n=c.n;
+      dd.innerHTML='<h3>'+t(f==='Toutes'?'Toutes les filières, '+y:f+', '+y,f==='Toutes'?'All value chains, '+y:EN[f]+', '+y)+'</h3>'+(n?'<ol>'+c.t.map(function(e){return '<li><a href="observatoire#n='+e[1]+'">'+jd(e[0])+esc(e[2])+'</a></li>'}).join('')+'</ol><a class="lk" href="'+h+'">'+(n===1?t('Voir la décision dans la base','See the decision in the database'):t('Voir les '+n+' décisions','See all '+n+' decisions'))+'</a>':'<p>'+t('Aucune décision relevée cette année-là.','No decision recorded that year.')+'</p>');
     }
     ff.onclick=function(e){var b=e.target.closest('button');if(b){f=b.dataset.f;if(!D[f][y].n)y=Object.keys(D[f]).filter(function(k){return D[f][k].n}).pop();draw()}};
     bb.onclick=function(e){var b=e.target.closest('button');if(b){y=b.dataset.y;draw();bb.querySelector('[data-y="'+y+'"]').focus()}};

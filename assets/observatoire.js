@@ -103,7 +103,7 @@
   function fdate(d) { if (!d) return ''; var m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return d; try { return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(L() === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } }
 
   /* ---------- citations ---------- */
-  var OBS_URL = 'https://moudjibou.akomedi.com/observatoire.html';
+  var OBS_URL = 'https://moudjibou.akomedi.com/observatoire';
   function author(n) { if (n.k === 'cm') return 'République du Bénin, Conseil des ministres'; if (n.k === 'texte') return n['in'] === 'Assemblée nationale' ? 'République du Bénin, Assemblée nationale' : 'République du Bénin'; return n['in'] || n.ac || 'République du Bénin'; }
   function genre(n) { if (n.k === 'cm') return 'Compte rendu du Conseil des ministres'; if (n.k === 'texte') return (n.tt || 'texte').replace(/^./, function (c) { return c.toUpperCase(); }); if (n.k === 'hors') return (n.tt || 'document').replace(/^./, function (c) { return c.toUpperCase(); }); return n.k === 'choc' ? 'Contexte externe' : 'Fiche de suivi'; }
   function apa(n) {
@@ -141,7 +141,7 @@
     if (fl.length) h += '<span class="kick">' + t('fil') + '</span><div class="ob-pills">' + fl.map(function (l) { return '<button type="button" data-i="' + l.target.id + '"' + (l.inf ? ' class="inf" title="' + t('inferred') + '"' : '') + '>' + esc(l.target.l) + '</button>'; }).join('') + '</div>' + (fl.some(function (l) { return l.inf; }) ? '<p class="mut sm">' + t('dashed') + '</p>' : '');
     if (n.mm) h += '<span class="kick">' + t('same') + '</span><ul class="ob-list ob-same">' + n.mm.map(function (i) { return li(nodes[i]); }).join('') + '</ul>';
     var u = srcUrl(n);
-    h += '<div class="ob-actions">' + (u ? '<a class="ob-src" href="' + esc(u) + '" target="_blank" rel="noopener">' + t('open') + ' ↗</a>' : (n.s ? '<p class="mut sm">' + t('src') + ' : ' + esc(n.s) + '</p>' : '')) + (opts.net ? '<a class="ob-src" href="observatoire.html#n=' + n.id + '">' + t('inNet') + ' →</a>' : '') + '</div>';
+    h += '<div class="ob-actions">' + (u ? '<a class="ob-src" href="' + esc(u) + '" target="_blank" rel="noopener">' + t('open') + ' ↗</a>' : (n.s ? '<p class="mut sm">' + t('src') + ' : ' + esc(n.s) + '</p>' : '')) + (opts.net ? '<a class="ob-src" href="observatoire#n=' + n.id + '">' + t('inNet') + ' →</a>' : '') + '</div>';
     if (n.k !== 'choc') h += citeBlock(n);
     return h;
   }
@@ -154,7 +154,7 @@
     var h = '<span class="kick"><i class="sh sh-' + n.k + '"></i>' + t(n.k) + '</span><h3 class="big">' + esc(title) + '</h3>';
     var byType = {}; docs.forEach(function (d) { byType[d.k] = (byType[d.k] || 0) + 1; });
     h += '<div class="ob-kpis">' + ['cm', 'texte', 'hors'].map(function (k) { return '<div><b>' + (byType[k] || 0) + '</b><span>' + t(k) + '</span></div>'; }).join('') + '</div>';
-    if (n.k === 'filiere') h += '<a class="btn dark ob-pathbtn" href="observatoire-parcours.html#f=' + encodeURIComponent(n.l) + '">' + t('path') + ' →</a>';
+    if (n.k === 'filiere') h += '<a class="btn dark ob-pathbtn" href="observatoire-parcours#f=' + encodeURIComponent(n.l) + '">' + t('path') + ' →</a>';
     var per = YEARS.map(function (y) { return docs.filter(function (d) { return Math.floor(d.t0) === y; }).length; });
     h += '<span class="kick">' + t('perYear') + '</span>' + bars(per, Tm);
     if (n.k === 'filiere') {
@@ -442,7 +442,7 @@
       var ch = nodes.filter(function (n) { return n.k === 'choc'; }).sort(function (a, b) { return a.t0 - b.t0; }), lane = {};
       s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + (base + 42) + '" y2="' + (base + 42) + '" stroke="#DCDCD6"/>';
       ch.forEach(function (c) { var x = pl + (c.t0 - 2016) * bw, k = Math.round(x / 18), row = lane[k] = (lane[k] || 0) + 1, y = base + 34 + (row - 1) * 14;
-        s += '<a href="observatoire.html#n=' + c.id + '"><g class="shock"><path d="M' + x + ' ' + (y - 5) + 'l5 5-5 5-5-5z" fill="#fff" stroke="' + SHOCK + '" stroke-width="1.6"/><title>' + esc((c.db || '') + ' · ' + c.l) + '</title></g></a>'; });
+        s += '<a href="observatoire#n=' + c.id + '"><g class="shock"><path d="M' + x + ' ' + (y - 5) + 'l5 5-5 5-5-5z" fill="#fff" stroke="' + SHOCK + '" stroke-width="1.6"/><title>' + esc((c.db || '') + ' · ' + c.l) + '</title></g></a>'; });
       s += '<text class="ax" x="' + pl + '" y="' + (H - 4) + '">' + (L() === 'en' ? '◇ external shocks (hover for details)    * 2026: until 24 May' : '◇ chocs externes (survoler pour le détail)    * 2026 : jusqu’au 24 mai') + '</text></svg>';
       el.innerHTML = s;
       $('ob-chrono-leg').innerHTML = cats.map(function (c) { return '<span><i style="background:' + CATC[c] + '"></i>' + catLabel(c) + '</span>'; }).join('');
@@ -573,10 +573,10 @@
         h += '</div></div>';
       });
       // filières en commun
-      if (DOC[A.k] && DOC[B.k]) { var fa = fils(A), fb = fils(B), com = fa.filter(function (x) { return fb.indexOf(x) >= 0; }); if (com.length) h += '<p class="mut">' + (L() === 'en' ? 'Value chains in common: ' : 'Filières en commun : ') + com.map(function (x) { return '<a href="observatoire-parcours.html#f=' + encodeURIComponent(x.l) + '">' + esc(x.l) + '</a>'; }).join(', ') + '</p>'; }
+      if (DOC[A.k] && DOC[B.k]) { var fa = fils(A), fb = fils(B), com = fa.filter(function (x) { return fb.indexOf(x) >= 0; }); if (com.length) h += '<p class="mut">' + (L() === 'en' ? 'Value chains in common: ' : 'Filières en commun : ') + com.map(function (x) { return '<a href="observatoire-parcours#f=' + encodeURIComponent(x.l) + '">' + esc(x.l) + '</a>'; }).join(', ') + '</p>'; }
       h += '<p class="mut sm">' + (L() === 'en' ? 'A path shows that two items are linked in the database (same value chain, same category, tracking sheet). It says nothing about cause and effect.' : 'Un chemin montre que deux éléments sont reliés dans la base (même filière, même catégorie, fiche de suivi). Il ne dit rien d’une cause ni d’un effet.') + '</p>';
       out.innerHTML = h;
-      out.querySelectorAll('.ob-lcard').forEach(function (c) { c.onclick = function () { var n = nodes[+c.dataset.i], d = $('ob-ldetail'); d.hidden = false; d.innerHTML = '<div class="ob-p"><button type="button" class="ob-x" aria-label="' + t('close') + '">×</button>' + (n.hub ? '<span class="kick">' + t(n.k) + '</span><h3>' + esc(n.k === 'categorie' ? catLabel(n.l) : n.l) + '</h3><a class="ob-src" href="' + (n.k === 'filiere' ? 'observatoire-parcours.html#f=' + encodeURIComponent(n.l) : 'observatoire.html#n=' + n.id) + '">' + (n.k === 'filiere' ? t('path') : t('inNet')) + ' →</a>' : docCard(n, { net: 1 })) + '</div>'; wireCite(d, n); d.querySelector('.ob-x').onclick = function () { d.hidden = true; }; }; });
+      out.querySelectorAll('.ob-lcard').forEach(function (c) { c.onclick = function () { var n = nodes[+c.dataset.i], d = $('ob-ldetail'); d.hidden = false; d.innerHTML = '<div class="ob-p"><button type="button" class="ob-x" aria-label="' + t('close') + '">×</button>' + (n.hub ? '<span class="kick">' + t(n.k) + '</span><h3>' + esc(n.k === 'categorie' ? catLabel(n.l) : n.l) + '</h3><a class="ob-src" href="' + (n.k === 'filiere' ? 'observatoire-parcours#f=' + encodeURIComponent(n.l) : 'observatoire#n=' + n.id) + '">' + (n.k === 'filiere' ? t('path') : t('inNet')) + ' →</a>' : docCard(n, { net: 1 })) + '</div>'; wireCite(d, n); d.querySelector('.ob-x').onclick = function () { d.hidden = true; }; }; });
     }
     // exemples tirés de la base
     var ex = [], find = function (re, k) { for (var i = 0; i < nodes.length; i++) if ((!k || nodes[i].k === k) && re.test(nodes[i].l)) return nodes[i]; return null; };
@@ -605,10 +605,10 @@
       var colTot = tb.cols.map(function (c, i) { return tb.rows.reduce(function (a, r) { return a + r.vals[i]; }, 0); });
       var h = '<table class="ob-hm' + (opt.mode === 'type' ? ' ty' : '') + '"><thead><tr><th></th>' + tb.cols.map(function (c) { return '<th><span>' + esc(c.lab) + '</span></th>'; }).join('') + '<th class="tot">Total</th></tr></thead><tbody>';
       tb.rows.forEach(function (r) {
-        h += '<tr><th><a href="observatoire-parcours.html#f=' + encodeURIComponent(r.f.l) + '">' + esc(r.f.l) + '</a></th>' + r.vals.map(function (v, i) {
+        h += '<tr><th><a href="observatoire-parcours#f=' + encodeURIComponent(r.f.l) + '">' + esc(r.f.l) + '</a></th>' + r.vals.map(function (v, i) {
           var a = v ? .1 + .9 * Math.sqrt(v / mx) : 0, dark = a > .55;
           var q = opt.mode === 'year' ? 'f=' + encodeURIComponent(r.f.l) + '&y0=' + tb.cols[i].id + '&y1=' + tb.cols[i].id : 'f=' + encodeURIComponent(r.f.l) + '&ty=' + tb.cols[i].id;
-          return '<td style="background:rgba(62,92,118,' + a.toFixed(2) + ');color:' + (dark ? '#fff' : INK) + '">' + (v ? '<a href="observatoire-base.html#' + q + (opt.nom ? '&nom=1' : '') + '" title="' + esc(r.f.l + ' · ' + tb.cols[i].lab + ' : ' + v) + '">' + v + '</a>' : '') + '</td>';
+          return '<td style="background:rgba(62,92,118,' + a.toFixed(2) + ');color:' + (dark ? '#fff' : INK) + '">' + (v ? '<a href="observatoire-base#' + q + (opt.nom ? '&nom=1' : '') + '" title="' + esc(r.f.l + ' · ' + tb.cols[i].lab + ' : ' + v) + '">' + v + '</a>' : '') + '</td>';
         }).join('') + '<td class="tot">' + r.tot + '</td></tr>';
       });
       h += '</tbody><tfoot><tr><th>Total</th>' + colTot.map(function (v) { return '<td class="tot">' + v + '</td>'; }).join('') + '<td class="tot">' + colTot.reduce(function (a, b) { return a + b; }, 0) + '</td></tr></tfoot></table>';
